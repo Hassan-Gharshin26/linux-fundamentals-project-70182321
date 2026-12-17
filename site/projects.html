@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10142c">
+  <meta name="description" content="Hassan Gharshin — Robotics and AI at The University of Lahore. Explore a humanoid robot and a battery health monitor in 3D.">
+  <title>Hassan Gharshin | Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="projects">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a href="index.html" class="logo" aria-label="Hassan Gharshin, home"><span class="mark" aria-hidden="true"></span>H. Gharshin</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="contact.html" class="contact-link">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wrap inner">
+      <span class="micro">Portfolio / Projects</span>
+      <h1>Interactive projects</h1>
+      <p class="lead">Explore both projects in 3D. Each simulation opens in a new tab and uses simulated data, not live hardware.</p>
+      <div class="project-list">
+      <article class="project" id="robot">
+        <a class="picture robot" href="simulations/robot.html" target="_blank" rel="noopener" aria-label="Open motion lab ↗: Humanoid Robot">
+          <img src="images/robo-raptors.webp" alt="Robo Raptors humanoid robot in its red and black frame" loading="lazy">
+        </a>
+        <div class="project-info">
+          <span class="micro">01 / Robo Raptors  /  Motion Lab</span>
+          <h2>Humanoid Robot</h2>
+          <p>I worked on a humanoid robot with 17 servo motors. In the motion lab, you can rotate the model, play a wave or a walk, and adjust individual joints. Try moving a hand to a target to see how the joint angles change.</p>
+          <p class="tools">Arduino Mega · 17 servos · Inverse kinematics</p>
+          <a class="project-link" href="simulations/robot.html" target="_blank" rel="noopener">Open motion lab ↗</a>
+        </div>
+      </article>
+      <article class="project" id="battery">
+        <a class="picture battery" href="simulations/battery.html" target="_blank" rel="noopener" aria-label="Open digital twin ↗: AI-Based Battery Health Monitor PCB">
+          <img src="images/battery-monitor.webp" alt="A simulated battery wired to the ESP32 monitor board and charging module" loading="lazy">
+        </a>
+        <div class="project-info">
+          <span class="micro">02 / Battery monitor  /  Digital twin</span>
+          <h2>AI-Based Battery Health Monitor PCB</h2>
+          <p>I worked on a PCB that monitors battery voltage, current and temperature. The digital twin lets you compare new, aged and faulty cells. Run a quick check to see how internal resistance changes between cells.</p>
+          <p class="tools">KiCad · ESP32 · INA219 · DS18B20</p>
+          <a class="project-link" href="simulations/battery.html" target="_blank" rel="noopener">Open digital twin ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Hassan Gharshin</span>
+    <div><a href="https://github.com/Hassan-Gharshin26">GitHub ↗</a><a href="https://www.linkedin.com/in/hassan-gharshin-a063a9349/">LinkedIn ↗</a></div>
+  </footer>
+</body>
+</html>

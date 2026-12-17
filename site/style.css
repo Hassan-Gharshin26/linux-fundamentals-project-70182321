@@ -1,0 +1,141 @@
+/* Aurora — locally hosted type, no framework or tracking. */
+@font-face {font-family:Manrope;src:url('fonts/Manrope.ttf');font-weight:200 800;font-display:swap}
+@font-face {font-family:Space;src:url('fonts/SpaceGrotesk.ttf');font-weight:300 700;font-display:swap}
+@font-face {font-family:Mono;src:url('fonts/IBMPlexMono.ttf');font-display:swap}
+:root {
+  --night:#10142c;
+  --navy:#30376c;
+  --indigo:#4a40d2;
+  --blue:#5674ce;
+  --mist:#d5e5f3;
+  --ice:#e1f6fc;
+  --glow:#adbfff;
+  --line:#39436b;
+  --nav-height:clamp(86px,7.5vw,114px);
+  --hero-height:clamp(720px,100svh,1000px);
+  color-scheme:dark;
+  scroll-behavior:smooth;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--night);color:var(--ice);font:500 1rem/1.65 Manrope,Arial,sans-serif}
+body:not(.index) {background:radial-gradient(ellipse at 85% 20%, #22294f, transparent 55%),var(--night)}
+a {color:inherit;text-decoration:none}
+a:focus-visible {outline:3px solid var(--glow);outline-offset:6px}
+h1,h2,h3,p,ul,dl,dd {margin:0}
+h1,h2,h3 {font-weight:570;line-height:1.08;letter-spacing:-.055em}
+ul {padding:0;list-style:none}
+.wrap {width:min(89.6%,1512px);margin-inline:auto}
+.skip {position:fixed;top:-100px;left:15px;background:var(--ice);color:var(--night);padding:6px 16px;z-index:10}
+.skip:focus {top:8px}
+/* Navigation */
+header,nav,.logo,footer,footer div,.channels,.work-heading,dl {display:flex;align-items:center}
+header,footer,.work-heading {justify-content:space-between}
+header {height:var(--nav-height);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo {font:670 24px/1 Space,sans-serif;gap:15px;letter-spacing:-.8px}
+.mark {height:29px;width:32px;background:var(--glow);clip-path:polygon(24% 0,52% 0,42% 38%,64% 38%,74% 0,100% 0,75% 100%,48% 100%,58% 61%,36% 61%,26% 100%,0 100%)}
+nav {gap:clamp(30px,4.2vw,72px);font-size:17px;font-weight:600}
+nav a {position:relative;padding-block:10px}
+nav a[aria-current]::before {position:absolute;content:'';background:var(--glow);width:7px;height:7px;border-radius:50%;left:-14px;top:calc(50% - 3px)}
+.contact-link,.secondary,.scroll {border:1px solid #505e8b;border-radius:50px}
+.contact-link {padding:9px 24px}
+.contact-link span {margin-left:13px}
+nav a:hover,footer a:hover {color:var(--glow)}
+/* Full-height landing view. The terrain is one image, not a video. */
+.index::before,.contact::before {content:'';position:absolute;top:0;left:0;width:100%;height:var(--hero-height);background:url('images/aurora.webp') center bottom / 100% 100% no-repeat;z-index:-1}
+.hero {text-align:center;min-height:calc(var(--hero-height) - var(--nav-height));padding:calc(var(--hero-height)*.105) 16px 140px;position:relative}
+.name,.micro,.scroll,.tools {font-family:Mono,monospace}
+.name,.micro,.scroll {text-transform:uppercase}
+.name {font-size:clamp(16px,1.45vw,23px);letter-spacing:.38em;margin-left:.38em}
+.hero h1 {font-size:min(8.35vw,14svh,148px);letter-spacing:-.057em;line-height:1.13;margin:clamp(25px,4.8vh,58px) 0 clamp(22px,4.3vh,50px)}
+.skills {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;font:clamp(16px,1.45vw,23px)/1.6 Mono,monospace;color:var(--mist)}
+.skills li+li::before {content:'/';padding:0 1.7em;color:#c1ccef}
+.primary,.secondary {display:inline-flex;gap:26px;align-items:center;justify-content:center;font-size:17px;font-weight:750;padding:13px 25px;border-radius:40px;transition:transform .25s,background .25s}
+.primary {background:var(--ice);color:var(--navy)}
+.primary span,.secondary span {font:22px/1 Arial,sans-serif}
+.primary:hover,.secondary:hover {transform:translateY(-3px);background:var(--glow);color:var(--night)}
+.hero .primary {margin-top:clamp(32px,5.5vh,66px)}
+.scroll {position:absolute;left:50%;bottom:5%;transform:translateX(-50%);padding:9px 25px;background:#101530ed;font-size:14px;letter-spacing:.07em;white-space:nowrap;border-color:#637dcd}
+.scroll:hover {border-color:var(--ice)}
+/* Project previews and project details */
+.showcase {padding-block:clamp(65px,8vw,130px)}
+.work-heading {align-items:end;gap:40px;margin-bottom:48px}
+.work-heading h2 {font-size:clamp(45px,5.4vw,90px)}
+.work-heading p {max-width:440px;color:var(--mist);font-size:18px}
+.cards,.project-list .project,.profile-grid {display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,70px)}
+.picture {display:grid;place-items:center;aspect-ratio:1.62;border-radius:18px;overflow:hidden;border:1px solid #778ac4}
+.robot {background:linear-gradient(120deg,#f5f9ff,#eaf1fd)}
+.battery {background:#a4b5c7}
+.picture img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.picture.robot img {height:100%;width:auto;max-width:100%;object-fit:contain}
+.picture {grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.picture:hover img {transform:scale(1.035)}
+.cards .project-info {margin-top:26px}
+.micro {font-size:13px;color:var(--glow);letter-spacing:.1em}
+h3,.project-info h2 {font-size:clamp(28px,2.5vw,48px);margin:12px 0 18px}
+.project-link {display:inline-block;padding-bottom:3px;font-weight:700;border-bottom:1px solid var(--blue)}
+.project-link:hover {border-color:var(--ice)}
+.project-list .project {border-top:1px solid var(--line);padding-block:54px;align-items:center}
+.project-list {margin-top:50px}
+.project-list p,.profile-grid p {font-size:17px;color:var(--mist);max-width:52ch}
+.project-list .tools {font-size:14px;color:var(--glow);margin:18px 0 25px}
+/* About and contact */
+.inner {min-height:calc(100svh - var(--nav-height) - 90px);padding-block:clamp(54px,6vw,110px)}
+.inner h1 {font-size:clamp(52px,7.3vw,122px);margin:22px 0 26px}
+.lead {font-size:clamp(19px,1.75vw,30px);max-width:51ch;color:var(--mist);line-height:1.5}
+.profile-grid {margin:58px 0 45px}
+.profile-grid section {border-top:1px solid var(--line);padding:35px 0 10px}
+.profile-grid h2 {font-size:clamp(30px,2.7vw,50px);margin-bottom:32px}
+.profile-grid .degree {font-size:21px;font-weight:700;color:var(--ice);margin-bottom:7px}
+dl {gap:70px;margin-top:29px}
+dt,.tool-list span {color:var(--glow);font:15px/1.6 Mono,monospace}
+dd {font:550 38px/1.4 Space,sans-serif}
+.tool-list li {display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px;font-size:18px}
+.contact {background:var(--night)!important}
+.reach {min-height:calc(var(--hero-height) - var(--nav-height));padding-top:calc(var(--hero-height)*.1);text-align:center}
+.reach p {margin-inline:auto;max-width:42ch}
+.channels {justify-content:center;gap:19px;margin-top:38px}
+.secondary {background:var(--night)}
+footer {min-height:90px;border-top:1px solid var(--line);font:14px/1.6 Mono,monospace;color:var(--mist);gap:20px;flex-wrap:wrap;padding-block:20px}
+footer div {gap:30px}
+/* Phone and narrow tablet layout */
+@media(max-width:800px) {
+  :root {--nav-height:123px;--hero-height:clamp(720px,100svh,940px)}
+  header {flex-direction:column;justify-content:center;gap:14px}
+  .logo {font-size:22px;gap:10px}
+  .mark {width:26px;height:24px}
+  nav {width:100%;max-width:475px;justify-content:space-between;gap:7px;font-size:14px}
+  nav a[aria-current]::before {left:48%;top:calc(100% - 6px);height:5px;width:5px}
+  .contact-link {padding:7px 12px}
+  .contact-link span {margin-left:2px}
+  .index::before,.contact::before {background-size:185% 100%}
+  .hero {padding-top:calc(var(--hero-height)*.077)}
+  .hero h1 {font-size:clamp(52px,14vw,83px);max-width:8ch;margin:28px auto 25px;line-height:1.03}
+  .name {font-size:13px;letter-spacing:.29em}
+  .skills {font-size:clamp(13px,3.4vw,17px)}
+  .skills li+li::before {padding:0 .53em}
+  .scroll {font-size:12px}
+  .hero .primary {margin-top:33px}
+  .primary,.secondary {font-size:15px;gap:16px;padding:13px 21px}
+  .work-heading {display:block;margin-bottom:30px}
+  .work-heading p {margin-top:23px}
+  .cards,.profile-grid,.project-list .project {grid-template-columns:100%;gap:27px}
+  .cards {gap:58px}
+  .project-list .project {padding-block:40px}
+  .reach {padding-top:80px}
+  .profile-grid section {padding-top:25px}
+  .inner h1 {font-size:clamp(42px,11vw,74px)}
+  .tool-list li {font-size:16px}
+  footer {font-size:12px;justify-content:center;gap:12px 24px}
+  footer div {gap:14px}
+}
+@media (max-width:375px) {
+  .skills {font-size:12px}
+  .skills li+li::before {padding:0 .28em}
+  nav {font-size:13px}
+  .channels {gap:10px}
+  .primary,.secondary {padding-inline:15px}
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {scroll-behavior:auto}
+  * {transition:none!important}
+}
